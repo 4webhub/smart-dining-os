@@ -6,34 +6,12 @@
  */
 require_once __DIR__ . '/phpshield/phpshield.php';
 
-/**
- * 2. SECURITY LOGGING
- * Log the visitor information.
- */
-function logVisitorIP() {
-    $logFile = 'clientsIPs.log';
-
-    $ip = $_SERVER['REMOTE_ADDR'];
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        $ip = trim($ips[0]);
-    }
-
-    $timestamp = date("Y-m-d H:i:s");
-    $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
-    $page = $_SERVER['REQUEST_URI'];
-
-    $logEntry = "[$timestamp] IP: $ip - Page: $page - UA: $userAgent" . PHP_EOL;
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
-}
-
-logVisitorIP();
 
 /**
  * 3. SESSION & LANGUAGE SYSTEM
  */
 session_start();
-require_once __DIR__ . '/superadm/config_admin.php';
+require_once __DIR__ . '/../config.php';
 
 $allowed_languages = ['en', 'pt', 'de', 'es', 'ua'];
 $lang = $_GET['lang'] ?? $_SESSION['lang'] ?? 'en';
