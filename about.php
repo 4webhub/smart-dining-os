@@ -4,26 +4,11 @@
  */
 require_once __DIR__ . '/phpshield/phpshield.php';
 
-function logVisitorIP() {
-    $logFile = 'clientsIPs.log';
-    $ip = $_SERVER['REMOTE_ADDR'];
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $ips = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        $ip = trim($ips[0]);
-    }
-    $timestamp = date("Y-m-d H:i:s");
-    $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? 'Unknown';
-    $page = $_SERVER['REQUEST_URI'];
-    $logEntry = "[$timestamp] IP: $ip - Page: $page - UA: $userAgent" . PHP_EOL;
-    file_put_contents($logFile, $logEntry, FILE_APPEND);
-}
-logVisitorIP();
-
 /**
  * 2. SESSION & CONFIG
  */
 session_start();
-require_once __DIR__ . '/superadm/config_admin.php';
+require_once __DIR__ . '/../config.php';
 
 // Extract dynamic, translated categories list once for reusable access across sidebar and header
 $categoriesList = [];
